@@ -51,6 +51,10 @@ private String tele;
     @NotNull(message = "El número de documento es obligatorio")
     @Positive(message = "El número de documento debe ser positivo")
     private String numDoc;
+    // Código DANE de la ciudad
+    @NotBlank(message = "La ciudad es obligatoria")
+    @Pattern(regexp = "^[0-9]{5}$", message = "La ciudad debe tener un código DANE de 5 dígitos")
+    private String ciudad;
 
     // Credenciales para el registro
     @NotBlank(message = "El nombre de usuario es obligatorio")

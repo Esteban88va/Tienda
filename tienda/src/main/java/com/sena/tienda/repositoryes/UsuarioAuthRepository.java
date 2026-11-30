@@ -1,0 +1,13 @@
+package com.sena.tienda.repositoryes;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import com.sena.tienda.models.auth.UsuarioAuth;
+
+
+public interface UsuarioAuthRepository extends JpaRepository<UsuarioAuth, Long> {
+
+    // metodo para verificar si un usuario ya existe en la base de datos
+    boolean existsByUser(String user);
+
+}
