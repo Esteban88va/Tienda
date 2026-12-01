@@ -28,7 +28,7 @@ public class Cliente extends Usuario {
     //@Enumerated (EnumType.STRING)Extrae del Enum texto
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn (name = "tipo_Cliente", nullable = false)
-    private TiposCliente tipoCliente;
+    private TipoCliente tipoCliente;
 
     @Column (name = "puntos")
     private Integer puntos;
