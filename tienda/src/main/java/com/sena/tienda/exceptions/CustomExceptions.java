@@ -1,4 +1,9 @@
 package com.sena.tienda.exceptions;
+
+import java.util.Map;
+
+import lombok.Getter;
+
 public final class CustomExceptions {
 
     // Constructor privado para evitar instanciación desde otras clases
@@ -32,6 +37,22 @@ public final class CustomExceptions {
 
         public SolicitudInvalidaException(String mensaje) {
             super(mensaje);
+        }
+    }
+
+    // Excepción para múltiples errores de validación
+    @Getter
+    public static class ValidacionMultipleException
+            extends RuntimeException {
+
+        private final Map<String, String> errores;
+
+        public ValidacionMultipleException(
+                Map<String, String> errores) {
+
+            super("Se encontraron errores en los datos proporcionados");
+
+            this.errores = Map.copyOf(errores);
         }
     }
 }

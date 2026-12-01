@@ -1,6 +1,9 @@
 package com.sena.tienda.exceptions;
 
 import java.time.LocalDateTime;
+import java.util.Map;
+
+import com.fasterxml.jackson.annotation.JsonInclude;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -16,14 +19,15 @@ import lombok.Getter;
 @AllArgsConstructor
 public class ApiErrorResponse {
 
-    static Object builder() {
-        throw new UnsupportedOperationException("Not supported yet.");
-    }
-
     private LocalDateTime timestamp;
     private int status;
     private String error;
     private String message;
     private String path;
+
+    
+    // Colección de errores asociados a los campos
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private final Map<String, String> errores;
 }
 

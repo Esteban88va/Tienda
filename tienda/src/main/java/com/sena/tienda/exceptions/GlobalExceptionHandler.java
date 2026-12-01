@@ -1,26 +1,20 @@
 package com.sena.tienda.exceptions;
 
 import java.time.LocalDateTime;
+import java.util.Map;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
-import jakarta.persistence.EntityNotFoundException;
-import jakarta.servlet.http.HttpServletRequest;
-import lombok.Builder;
-import jakarta.persistence.EntityNotFoundException;
-
-import org.springframework.http.ResponseEntity;
-
-import org.springframework.web.bind.annotation.RestControllerAdvice;
-
-import org.springframework.http.ResponseEntity;
-
 import com.sena.tienda.exceptions.CustomExceptions.ReglaNegocioException;
 import com.sena.tienda.exceptions.CustomExceptions.SolicitudInvalidaException;
-@Builder 
+import com.sena.tienda.exceptions.CustomExceptions.ValidacionMultipleException;
+
+import jakarta.persistence.EntityNotFoundException;
+import jakarta.servlet.http.HttpServletRequest;
+
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
@@ -151,5 +145,39 @@ public class GlobalExceptionHandler {
                                 .status(status)
                                 .body(error);
         }
-}
 
+        // Manejo de múltiples errores de validación
+        @ExceptionHandler(ValidacionMultipleException.class)
+        public ResponseEntity<ApiErrorResponse> manejarValidacionMultiple(
+                        ValidacionMultipleException ex,
+                        HttpServletRequest request) {
+
+                return construirRespuesta(
+                                HttpStatus.UNPROCESSABLE_CONTENT,
+                                ex.getMessage(),
+                                request,
+                                ex.getErrores());
+        }
+
+        // Sobrecarga del método para múltiples errores
+        private ResponseEntity<ApiErrorResponse> construirRespuesta(
+                        HttpStatus status,
+                        String mensaje,
+                        HttpServletRequest request,
+                        Map<String, String> errores) {
+
+                ApiErrorResponse error = ApiErrorResponse.builder()
+                                .timestamp(LocalDateTime.now())
+                                .status(status.value())
+                                .error(status.getReasonPhrase())
+                                .message(mensaje)
+                                .path(request.getRequestURI())
+                                .errores(errores)
+                                .build();
+
+                return ResponseEntity
+                                .status(status)
+                                .body(error);
+        }
+
+}
