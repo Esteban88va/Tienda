@@ -9,7 +9,6 @@ import org.springframework.transaction.annotation.Transactional;
 
 import com.sena.tienda.dto.ClienteDto;
 import com.sena.tienda.dto.ClienteDtoResponse;
-import com.sena.tienda.enums.TipoCliente;
 import com.sena.tienda.exceptions.CustomExceptions;
 import com.sena.tienda.exceptions.RecursoDuplicadoException;
 import com.sena.tienda.exceptions.RecursoNoEncontradoException;
@@ -20,12 +19,15 @@ import com.sena.tienda.models.auth.UsuarioAuthRol;
 import com.sena.tienda.models.usuario.Ciudad;
 import com.sena.tienda.models.usuario.Cliente;
 import com.sena.tienda.models.usuario.TipoDocumento;
+import com.sena.tienda.models.usuario.TiposCliente;
 import com.sena.tienda.repositoryes.CiudadRepository;
 import com.sena.tienda.repositoryes.ClienteRepository;
 import com.sena.tienda.repositoryes.RolRepository;
+import com.sena.tienda.repositoryes.TipoClienteRepository;
 import com.sena.tienda.repositoryes.TipoDocumentoRepository;
 import com.sena.tienda.repositoryes.UsuarioAuthRepository;
 import com.sena.tienda.repositoryes.UsuarioAuthRolRepository;
+import com.sena.tienda.repositoryes.UsuarioRepository;
 import com.sena.tienda.services.ClienteServices;
 
 import jakarta.persistence.EntityNotFoundException;
@@ -43,7 +45,7 @@ public class ClienteServicesImpl implements ClienteServices {
         private final UsuarioAuthRolRepository usuarioAuthRolRepository;
         private final RolRepository rolRepository;
         private final TipoDocumentoRepository tipoDocumentoRepository;
-        private final UsuarioRespository usuarioRespository;
+        private final UsuarioRepository usuarioRepository;
         private final CiudadRepository ciudadRepository;
 
         @Override
@@ -57,7 +59,7 @@ public class ClienteServicesImpl implements ClienteServices {
         public ClienteDtoResponse guardar(ClienteDto clienteDto) {
 
                 // 1. buscar id de tipocliente en base de datos
-                TipoCliente tipo = ticlirepo.findById(clienteDto.getTipCli())
+                TiposCliente tipo = ticlirepo.findById(clienteDto.getTipCli())
                                 .orElseThrow(() -> new EntityNotFoundException("tipo Cliente no encontrado"));
 
                 // 2. Validar que el tipo de documento exista
@@ -67,7 +69,7 @@ public class ClienteServicesImpl implements ClienteServices {
                                                 "Tipo de documento no encontrado"));
 
                 // 3. Validar que el documento no esté registrado
-                if (usuarioRespository.existsByTipoDocAndNumDoc(
+                if (usuarioRepository.existsByTipoDocAndNumDoc(
                                 tipoDocumento, clienteDto.getNumDoc())) {
                         throw new IllegalArgumentException("El documento ya se encuentra registrado");
                 }
@@ -215,7 +217,7 @@ public class ClienteServicesImpl implements ClienteServices {
                                 .orElseThrow(() -> new EntityNotFoundException(
                                                 "Ciudad no encontrada"));
                 // validar tipo de Cliente, si no existe, lanzar excepción
-                TipoCliente tipoCliente = ticlirepo.findById(clienteDto.getTipCli())
+                TiposCliente tipoCliente = ticlirepo.findById(clienteDto.getTipCli())
                                 .orElseThrow(() -> new EntityNotFoundException(
                                                 "Tipo de cliente no encontrado"));
 

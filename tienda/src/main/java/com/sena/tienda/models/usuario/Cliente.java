@@ -1,6 +1,6 @@
 package com.sena.tienda.models.usuario;
 
-import com.sena.tienda.enums.TipoCliente;
+
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -28,7 +28,7 @@ public class Cliente extends Usuario {
     //@Enumerated (EnumType.STRING)Extrae del Enum texto
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn (name = "tipo_Cliente", nullable = false)
-    private TipoCliente tipoCliente;
+    private TiposCliente tipoCliente;
 
     @Column (name = "puntos")
     private Integer puntos;
