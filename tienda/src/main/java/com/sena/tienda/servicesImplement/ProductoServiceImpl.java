@@ -1,5 +1,7 @@
 package com.sena.tienda.servicesImplement;
 
+import java.util.List;
+
 import org.springframework.stereotype.Service;
 
 import com.sena.tienda.dto.ProductoDto;
@@ -8,8 +10,7 @@ import com.sena.tienda.mapper.ProductoMapper;
 import com.sena.tienda.models.usuario.Producto;
 import com.sena.tienda.repositoryes.ProductoRepository;
 import com.sena.tienda.services.ProductoService;
-
-import jakarta.transaction.Transactional;
+import org.springframework.transaction.annotation.Transactional;
 import lombok.RequiredArgsConstructor;
 
 @Service 
@@ -43,5 +44,15 @@ public class ProductoServiceImpl implements ProductoService {
 
     }
 
+    //Listar Productos
+    @Override
+    @Transactional(readOnly = true)
+    public List<ProductoDtoResponse> listarTodos() {
+        
+        return productoRepository.findAll()
+                .stream()
+                .map(productoMapper::convierteaDto)
+                .toList();
+    }
 
 }
