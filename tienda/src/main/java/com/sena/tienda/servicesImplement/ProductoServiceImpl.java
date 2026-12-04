@@ -12,6 +12,7 @@ import com.sena.tienda.models.usuario.Producto;
 import com.sena.tienda.repositoryes.ProductoRepository;
 import com.sena.tienda.services.ProductoService;
 
+import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
 
 @Service 
@@ -65,4 +66,23 @@ public class ProductoServiceImpl implements ProductoService {
         return productoMapper.convierteaDto(producto);
     }
 
+    // Actualizar Producto
+    @Override 
+    @Transactional
+    public ProductoDtoResponse actualizar(Long id, ProductoDto productoDto) {
+        Producto productoEncontrado = productoRepository.findById(id)
+                .orElseThrow(() -> new EntityNotFoundException(
+                    "Producto no encontrado" + id));
+
+        // Actualizar Datos
+        productoEncontrado.setNom(productoDto.getNomb());
+        productoEncontrado.setDes(productoDto.getDescri());
+        productoEncontrado.setPrecio(productoDto.getPrecio());
+        productoEncontrado.setStock(productoDto.getStock());
+
+        // Guardar cambios en la base de datos
+        Producto productoActualizado = productoRepository.save(productoEncontrado);
+
+        return productoMapper.convierteaDto(productoActualizado);
+    }
 }

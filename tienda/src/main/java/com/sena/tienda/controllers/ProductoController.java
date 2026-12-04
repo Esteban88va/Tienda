@@ -7,6 +7,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -50,6 +51,20 @@ public class ProductoController {
     public ResponseEntity<ProductoDtoResponse> consultarPorId(@RequestBody ProductoDto productoDto) {
         ProductoDtoResponse productoEncontrado = productoService.consultarPorId(productoDto.getId());
         return ResponseEntity.ok(productoEncontrado);
+    }
+
+    //Acutualizar Producto
+    @PutMapping("/{id}")
+    public ResponseEntity<ProductoDtoResponse> actualizar(@PathVariable Long id, @Valid @RequestBody ProductoDto productoDto) {
+        ProductoDtoResponse productoActualizado = productoService.actualizar(id, productoDto);
+        return ResponseEntity.ok(productoActualizado);
+    }
+
+    @PutMapping("/actualizar")
+   public ResponseEntity<ProductoDtoResponse> actualizar(@Valid @RequestBody ProductoDto productoDto) {
+    Long id = productoDto.getId();    
+    ProductoDtoResponse productoActualizado = productoService.actualizar(id, productoDto);
+        return ResponseEntity.ok(productoActualizado);
     }
 
 }
