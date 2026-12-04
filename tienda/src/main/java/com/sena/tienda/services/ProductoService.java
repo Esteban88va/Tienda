@@ -19,5 +19,6 @@ public interface ProductoService {
     // Actualizar producto
     ProductoDtoResponse actualizar(Long id, ProductoDto productoDto);
 
-    
+    // Eliminar producto
+    void eliminar(Long id);    
 }

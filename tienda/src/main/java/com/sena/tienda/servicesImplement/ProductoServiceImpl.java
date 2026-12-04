@@ -85,4 +85,16 @@ public class ProductoServiceImpl implements ProductoService {
 
         return productoMapper.convierteaDto(productoActualizado);
     }
-}
+    // Eliminar Producto
+    @Override
+    @Transactional
+    public void eliminar(Long id) {
+
+        if(!productoRepository.existsById(id)){
+            throw new EntityNotFoundException("Producto con id " + id + " no encontrado");
+        }
+        productoRepository.deleteById(id);
+      
+    }
+    }
+
