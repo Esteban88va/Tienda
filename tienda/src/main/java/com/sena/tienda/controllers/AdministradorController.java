@@ -23,7 +23,7 @@ import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 
 @RestController
-@RequestMapping("api/administradores")
+@RequestMapping("api/administrador")
 @RequiredArgsConstructor
 public class AdministradorController {
 

@@ -4,6 +4,8 @@ import java.util.List;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -15,8 +17,6 @@ import com.sena.tienda.services.ProductoService;
 
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestParam;
 
 
 @RestController 
@@ -34,12 +34,22 @@ public class ProductoController {
                 .body(productoGuardado);
     }
 
-    //Listar Productos
+    //Listar Productos 
     @GetMapping
     public ResponseEntity<List<ProductoDtoResponse>> listarTodos() {
         return ResponseEntity.ok(productoService.listarTodos());
     }
     
-
+    //Consultar Producto por Id
+    @GetMapping("/{id}")
+    public ResponseEntity<ProductoDtoResponse> consultarPorId(@PathVariable Long id) {
+        return ResponseEntity.ok(productoService.consultarPorId(id));
+    }
+    // Consulta producto por id con metodo post
+    @PostMapping("/buscar")
+    public ResponseEntity<ProductoDtoResponse> consultarPorId(@RequestBody ProductoDto productoDto) {
+        ProductoDtoResponse productoEncontrado = productoService.consultarPorId(productoDto.getId());
+        return ResponseEntity.ok(productoEncontrado);
+    }
 
 }
